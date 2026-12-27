@@ -81,6 +81,18 @@ input {
   flex: none;
 }
 
+.pwe-subbrand-parent {
+  margin-left: 8px;
+  font-size: 1em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.pwe-subbrand-name {
+  line-height: 1;
+}
+
 .brand-sep {
   display: inline-block;
   width: 1px;
@@ -93,6 +105,7 @@ input {
 @media (max-width: 640px) {
   .brand-logo { height: 24px; }
   .brand-sep { height: 15px; margin: 0 8px; }
+  .pwe-subbrand-parent { display: none; }
 }
 
 .stats {
@@ -532,6 +545,22 @@ select {
   .listening-field {
     display: none;
   }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    column-gap: 12px;
+  }
+
+  .header-meta {
+    display: contents;
+  }
+
+  .brand { order: 1; }
+  .language-control { order: 2; }
+  .stats { order: 3; flex-basis: 100%; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

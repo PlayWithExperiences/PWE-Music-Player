@@ -15,15 +15,23 @@
     <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
     <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="brand/pwe-matrix.css">
     <title data-i18n="appName">PWE Classical Music</title>
+    <script src="brand/pwe-matrix.js" defer></script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand pwe-subbrand" href="./" aria-label="PWE Classical Music home" data-i18n-aria-label="homeAria">
-        <img class="brand-logo" src="brand/compact-on-dark.svg" alt="" aria-hidden="true">
-        <span class="brand-sep" aria-hidden="true"></span>
-        <span data-i18n="appName">PWE Classical Music</span>
-      </a>
+      <div class="brand pwe-subbrand pwe-subbrand-split">
+        <a class="pwe-subbrand-hub-trigger" href="https://playwithexperiences.github.io/" data-pwe-matrix-trigger="music" aria-label="PWE Artifacts" data-i18n-aria-label="matrixAria">
+          <img class="brand-logo pwe-subbrand-mark" src="brand/compact-on-dark.svg" alt="" aria-hidden="true">
+          <span class="pwe-subbrand-parent">PWE</span>
+          <span class="pwe-subbrand-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></span>
+        </a>
+        <span class="brand-sep pwe-subbrand-sep" aria-hidden="true"></span>
+        <a class="pwe-subbrand-home" href="./" aria-label="PWE Classical Music home" data-i18n-aria-label="homeAria">
+          <span class="pwe-subbrand-name" data-i18n="brandName">Classical Music</span>
+        </a>
+      </div>
       <div class="header-meta">
         <p id="stats" class="stats" aria-live="polite"></p>
         <label class="language-control" for="language-select">

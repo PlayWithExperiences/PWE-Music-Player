@@ -1,5 +1,7 @@
 export const zh = {
   appName: "PWE 古典轻音乐",
+  brandName: "古典轻音乐",
+  matrixAria: "PWE 制品",
   metaDescription: "从 Internet Archive 流式播放公版与 CC 授权古典音乐，本地记录播放历史。",
   homeAria: "PWE 古典轻音乐首页",
   language: "语言",
@@ -71,6 +73,8 @@ export const zh = {
 
 export const en = {
   appName: "PWE Classical Music",
+  brandName: "Classical Music",
+  matrixAria: "PWE Artifacts",
   metaDescription: "Stream public-domain and CC-licensed classical music from Internet Archive with local listening history.",
   homeAria: "PWE Classical Music home",
   language: "Language",

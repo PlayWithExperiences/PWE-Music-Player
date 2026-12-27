@@ -1,0 +1,464 @@
+/* PWE-Branding 公开子品牌共享导航与制品矩阵浮层（真源）
+ * 严格遵循 PWE-Branding v0.5：仅使用已登记 --pwe-* 令牌、零 backdrop-filter、夜模式零阴影。
+ * 自带深浅色兜底值，未引入 pwe.css 的公开子站也可直接引用。
+ */
+
+/* ── 1. 拆分顶栏左右热区（方案 A：[图形标] PWE ▾ | 子品牌名） ── */
+.pwe-subbrand-split {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  white-space: nowrap;
+  flex: none;
+}
+
+.pwe-subbrand-hub-trigger {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  min-height: 36px;
+  padding: 4px 7px 4px 5px;
+  margin-left: -5px;
+  border: 1px solid transparent;
+  border-radius: var(--pwe-radius-sm, 6px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--pwe-dur-fast, 120ms) var(--pwe-ease-out, ease-out),
+    border-color var(--pwe-dur-fast, 120ms) var(--pwe-ease-out, ease-out),
+    color var(--pwe-dur-fast, 120ms) var(--pwe-ease-out, ease-out);
+}
+
+@media (hover: hover) {
+  .pwe-subbrand-hub-trigger:hover {
+    background: var(--pwe-hover, rgba(128, 138, 160, 0.1));
+  }
+}
+
+.pwe-subbrand-hub-trigger[aria-expanded="true"] {
+  background: var(--pwe-hover, rgba(128, 138, 160, 0.14));
+  border-color: var(--pwe-line, rgba(128, 138, 160, 0.35));
+}
+
+.pwe-subbrand-hub-trigger:focus-visible,
+.pwe-subbrand-home:focus-visible {
+  outline: 2px solid var(--pwe-aurora, #7FC8C2);
+  outline-offset: -2px;
+}
+
+.pwe-subbrand-caret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 5px;
+  width: 11px;
+  height: 11px;
+  opacity: 0.65;
+  transition: transform var(--pwe-dur-base, 180ms) var(--pwe-ease-out, ease-out),
+    opacity var(--pwe-dur-fast, 120ms) var(--pwe-ease-out, ease-out),
+    color var(--pwe-dur-fast, 120ms) var(--pwe-ease-out, ease-out);
+}
+
+.pwe-subbrand-hub-trigger:hover .pwe-subbrand-caret,
+.pwe-subbrand-hub-trigger[aria-expanded="true"] .pwe-subbrand-caret {
+  opacity: 1;
+  color: var(--pwe-aurora, #7FC8C2);
+}
+
+.pwe-subbrand-hub-trigger[aria-expanded="true"] .pwe-subbrand-caret {
+  transform: rotate(180deg);
+}
+
+.pwe-subbrand-split .pwe-subbrand-sep {
+  margin: 0 var(--pwe-space-2, 8px);
+}
+
+.pwe-subbrand-home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 4px;
+  border-radius: var(--pwe-radius-sm, 6px);
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--pwe-dur-fast, 120ms) var(--pwe-ease-out, ease-out);
+}
+
+@media (hover: hover) {
+  .pwe-subbrand-home:hover {
+    color: var(--pwe-aurora, #7FC8C2);
+  }
+}
+
+@media (max-width: 640px) {
+  .pwe-subbrand-split .pwe-subbrand-parent {
+    display: none;
+  }
+
+  .pwe-subbrand-hub-trigger {
+    min-height: var(--pwe-control-target, 44px);
+    padding: 4px 6px;
+  }
+
+  .pwe-subbrand-home {
+    min-height: var(--pwe-control-target, 44px);
+  }
+
+  .pwe-subbrand-caret {
+    margin-left: 3px;
+  }
+}
+
+/* ── 2. 矩阵浮层（桌面双列弹出 / 手机 ≤640px 自动转为 Bottom Sheet） ── */
+.pwe-matrix-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: transparent;
+}
+
+.pwe-matrix-panel {
+  position: fixed;
+  z-index: 9999;
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 24px));
+  max-height: min(82vh, 660px);
+  display: flex;
+  flex-direction: column;
+  background: #161D2E;
+  color: #E4E7EE;
+  border: 1px solid #263049;
+  border-radius: var(--pwe-radius-lg, 18px);
+  box-shadow: none;
+  font-family: var(--pwe-font-brand, "LXGW WenKai", "霞鹜文楷", "Kaiti SC", STKaiti, serif);
+  line-height: 1.5;
+  text-align: left;
+  overflow: hidden;
+  animation: pwe-matrix-fade var(--pwe-dur-fast, 120ms) var(--pwe-ease-out, ease-out) both;
+}
+
+.pwe-matrix-panel[data-theme="light"] {
+  background: #F9FAFC;
+  color: #141A28;
+  border-color: #CDD3DE;
+  box-shadow: var(--pwe-shadow-float);
+}
+
+.pwe-matrix-panel *,
+.pwe-matrix-panel *::before,
+.pwe-matrix-panel *::after {
+  box-sizing: border-box;
+}
+
+.pwe-matrix-panel[hidden],
+.pwe-matrix-backdrop[hidden] {
+  display: none;
+}
+
+.pwe-matrix-grabber {
+  display: none;
+}
+
+.pwe-matrix-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pwe-space-3, 12px);
+  padding: 12px 16px;
+  border-bottom: 1px solid #1E273D;
+}
+
+.pwe-matrix-panel[data-theme="light"] .pwe-matrix-head {
+  border-bottom-color: #DCE1EA;
+}
+
+.pwe-matrix-title {
+  margin: 0;
+  font-size: var(--pwe-fs-body-sm, 15px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: inherit;
+}
+
+.pwe-matrix-close {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--pwe-radius-sm, 6px);
+  background: transparent;
+  color: #8791A6;
+  font: inherit;
+  cursor: pointer;
+  flex: none;
+  transition: color var(--pwe-dur-fast, 120ms) var(--pwe-ease-out, ease-out),
+    background var(--pwe-dur-fast, 120ms) var(--pwe-ease-out, ease-out);
+}
+
+.pwe-matrix-panel[data-theme="light"] .pwe-matrix-close {
+  color: #5B6479;
+}
+
+@media (hover: hover) {
+  .pwe-matrix-close:hover {
+    color: #E4E7EE;
+    background: rgba(228, 231, 238, 0.06);
+  }
+
+  .pwe-matrix-panel[data-theme="light"] .pwe-matrix-close:hover {
+    color: #141A28;
+    background: rgba(20, 26, 40, 0.06);
+  }
+}
+
+.pwe-matrix-close:focus-visible {
+  outline: 2px solid var(--pwe-aurora, #7FC8C2);
+  outline-offset: -2px;
+}
+
+.pwe-matrix-body {
+  overflow-y: auto;
+  padding: 10px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pwe-matrix-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pwe-matrix-group-label {
+  margin: 0;
+  padding: 4px 10px;
+  font-size: var(--pwe-fs-xs, 12px);
+  font-weight: 400;
+  color: #8791A6;
+}
+
+.pwe-matrix-panel[data-theme="light"] .pwe-matrix-group-label {
+  color: #5B6479;
+}
+
+.pwe-matrix-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.pwe-matrix-list > li:only-child {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 640px) {
+  .pwe-matrix-list {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+.pwe-matrix-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: var(--pwe-control-target, 44px);
+  padding: 8px 10px;
+  border-radius: var(--pwe-radius-md, 12px);
+  color: #E4E7EE;
+  text-decoration: none;
+  transition: background var(--pwe-dur-fast, 120ms) var(--pwe-ease-out, ease-out);
+}
+
+.pwe-matrix-panel[data-theme="light"] .pwe-matrix-item {
+  color: #141A28;
+}
+
+@media (hover: hover) {
+  .pwe-matrix-item:not([aria-current="page"]):hover {
+    background: #1D263B;
+  }
+
+  .pwe-matrix-panel[data-theme="light"] .pwe-matrix-item:not([aria-current="page"]):hover {
+    background: #EBF0F6;
+  }
+}
+
+.pwe-matrix-item:focus-visible {
+  outline: 2px solid var(--pwe-aurora, #7FC8C2);
+  outline-offset: -2px;
+}
+
+.pwe-matrix-item-icon {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  color: #8791A6;
+  flex: none;
+}
+
+.pwe-matrix-panel[data-theme="light"] .pwe-matrix-item-icon {
+  color: #5B6479;
+}
+
+.pwe-matrix-item-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.pwe-matrix-item-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pwe-matrix-item-name {
+  font-size: var(--pwe-fs-body-sm, 15px);
+  font-weight: 400;
+  line-height: 1.35;
+  color: inherit;
+}
+
+.pwe-matrix-item-meta {
+  font-size: var(--pwe-fs-xs, 12px);
+  color: #8791A6;
+  flex: none;
+}
+
+.pwe-matrix-panel[data-theme="light"] .pwe-matrix-item-meta {
+  color: #5B6479;
+}
+
+.pwe-matrix-item-desc {
+  font-size: var(--pwe-fs-xs, 12px);
+  line-height: 1.45;
+  color: #A9B1C3;
+}
+
+.pwe-matrix-panel[data-theme="light"] .pwe-matrix-item-desc {
+  color: #3F4860;
+}
+
+/* 「当前所在」严格遵循 BRAND.md §7A：单一 aurora 着色，不加粗、不下划线、不加背板 */
+.pwe-matrix-item[aria-current="page"] .pwe-matrix-item-icon,
+.pwe-matrix-item[aria-current="page"] .pwe-matrix-item-name,
+.pwe-matrix-item[aria-current="page"] .pwe-matrix-item-meta {
+  color: #7FC8C2;
+  font-weight: 400;
+}
+
+.pwe-matrix-panel[data-theme="light"] .pwe-matrix-item[aria-current="page"] .pwe-matrix-item-icon,
+.pwe-matrix-panel[data-theme="light"] .pwe-matrix-item[aria-current="page"] .pwe-matrix-item-name,
+.pwe-matrix-panel[data-theme="light"] .pwe-matrix-item[aria-current="page"] .pwe-matrix-item-meta {
+  color: #226B66;
+}
+
+.pwe-matrix-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pwe-space-3, 12px);
+  padding: 8px 16px;
+  border-top: 1px solid #1E273D;
+  background: #1D263B;
+}
+
+.pwe-matrix-panel[data-theme="light"] .pwe-matrix-foot {
+  border-top-color: #DCE1EA;
+  background: #EBF0F6;
+}
+
+.pwe-matrix-foot-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  font-size: var(--pwe-fs-sm, 14px);
+  color: #7FC8C2;
+  text-decoration: none;
+}
+
+.pwe-matrix-panel[data-theme="light"] .pwe-matrix-foot-link {
+  color: #226B66;
+}
+
+.pwe-matrix-foot-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pwe-matrix-foot-link:focus-visible {
+  outline: 2px solid var(--pwe-aurora, #7FC8C2);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (max-width: 640px) {
+  .pwe-matrix-backdrop {
+    background: rgba(10, 14, 23, 0.56);
+  }
+
+  .pwe-matrix-panel {
+    inset: auto 0 0 0 !important;
+    width: 100%;
+    max-height: 82vh;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-radius: var(--pwe-radius-lg, 18px) var(--pwe-radius-lg, 18px) 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    animation: pwe-matrix-sheet-up var(--pwe-dur-slow, 260ms) var(--pwe-ease-spring, ease-out) both;
+  }
+
+  .pwe-matrix-grabber {
+    display: block;
+    width: 36px;
+    height: 4px;
+    margin: 10px auto 2px;
+    border-radius: var(--pwe-radius-pill, 999px);
+    background: #263049;
+    flex: none;
+  }
+
+  .pwe-matrix-panel[data-theme="light"] .pwe-matrix-grabber {
+    background: #CDD3DE;
+  }
+
+  .pwe-matrix-close {
+    width: var(--pwe-control-target, 44px);
+    height: var(--pwe-control-target, 44px);
+  }
+}
+
+@keyframes pwe-matrix-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pwe-matrix-sheet-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pwe-matrix-panel,
+  .pwe-subbrand-caret {
+    animation: none;
+    transition: none;
+  }
+}

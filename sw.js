@@ -1,12 +1,16 @@
-const CACHE_NAME = "pwe-music-player-shell-v14";
+const CACHE_NAME = "pwe-music-player-shell-v15";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./style.css",
+  "./brand/compact-on-dark.svg",
+  "./brand/pwe-matrix.css",
+  "./brand/pwe-matrix.js",
   "./app.js",
   "./i18n.js",
   "./license.js",
   "./manifest.webmanifest",
+  "./favicon.svg",
   "./icon-192.png",
   "./icon-512.png",
   "./catalog.json",
